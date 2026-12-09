@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>KBR Creator Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#1c1c1c;padding:22px 16px;border-bottom:2px solid #d9ad39}
+header h1{color:#f5c542;margin:0;font-size:25px}
+header p{color:#bbb;margin:7px 0 0}
+main{padding:16px;max-width:650px;margin:auto}
+h2{color:#f5c542;font-size:19px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#222;border:1px solid #444;border-radius:12px;padding:17px 12px;cursor:pointer}
+.card b{display:block;margin-top:9px}
+.card span{font-size:25px}
+.panel{background:#202020;padding:16px;border-radius:12px;margin-top:18px}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#111;color:white;border:1px solid #555;border-radius:8px;font-size:15px}
+textarea{min-height:115px;resize:vertical}
+button{background:#d9ad39;color:#111;border:0;padding:12px 15px;border-radius:8px;font-weight:bold;margin:5px 3px 5px 0;cursor:pointer}
+.output{white-space:pre-wrap;background:#111;border:1px solid #444;padding:13px;border-radius:8px;margin-top:12px;line-height:1.6;overflow-wrap:anywhere}
+.small{color:#aaa;font-size:12px}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 KBR CREATOR STUDIO</h1>
+<p>Your Personal YouTube Creator App</p>
+</header>
+
+<main>
+<h2>Welcome to KBR Studio</h2>
+<p>మీ YouTube వీడియో తయారీకి కావాల్సిన టూల్స్ ఒకే చోట!</p>
+
+<div class="cards">
+<div class="card" onclick="show('script')">
+<span>📝</span><b>Movie Script</b>
+<small>తెలుగు రివ్యూ స్క్రిప్ట్</small>
+</div>
+<div class="card" onclick="show('seo')">
+<span>🔍</span><b>YouTube SEO</b>
+<small>Title & Description</small>
+</div>
+<div class="card" onclick="show('thumb')">
+<span>🎨</span><b>Thumbnail Maker</b>
+<small>AI Image Prompt</small>
+</div>
+<div class="card" onclick="show('voice')">
+<span>🎙️</span><b>Voice Studio</b>
+<small>Voice Recording</small>
+</div>
+</div>
+
+<section id="script" class="panel" hidden>
+<h2>📝 Telugu Movie Review</h2>
+<input id="movie" placeholder="Movie name">
+<textarea id="story" placeholder="సినిమా కథ లేదా ముఖ్యమైన వివరాలు రాయండి"></textarea>
+<button onclick="makeScript()">Generate Script</button>
+<div id="scriptOut" class="output" hidden></div>
+<button onclick="copyOut('scriptOut')">📋 Copy Script</button>
+</section>
+
+<section id="seo" class="panel" hidden>
+<h2>🔍 YouTube SEO Studio</h2>
+<input id="seoMovie" placeholder="Movie name">
+<button onclick="makeSEO()">Generate SEO</button>
+<div id="seoOut" class="output" hidden></div>
+<button onclick="copyOut('seoOut')">📋 Copy SEO</button>
+</section>
+
+<section id="thumb" class="panel" hidden>
+<h2>🎨 Thumbnail Prompt Maker</h2>
+<input id="thumbMovie" placeholder="Movie name">
+<button onclick="makeThumb()">Generate Prompt</button>
+<div id="thumbOut" class="output" hidden></div>
+<button onclick="copyOut('thumbOut')">📋 Copy Prompt</button>
+</section>
+
+<section id="voice" class="panel" hidden>
+<h2>🎙️ Voice Studio</h2>
+<p>మీ వాయిస్ రికార్డ్ చేసుకోవడానికి ఈ బటన్ ఉపయోగించండి.</p>
+<button onclick="recordVoice()" id="recordBtn">🔴 Start Recording</button>
+<button onclick="stopVoice()" id="stopBtn" disabled>Stop Recording</button>
+<p id="voiceStatus" class="small">Recording కోసం microphone permission అవసరం.</p>
+<audio id="player" controls style="width:100%;margin-top:12px" hidden></audio>
+</section>
+
+<footer>KBR CREATOR STUDIO © 2026</footer>
+</main>
+
+<script>
+function show(id){
+document.querySelectorAll('.panel').forEach(p=>p.hidden=true);
+document.getElementById(id).hidden=false;
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function makeScript(){
+let m=document.getElementById('movie').value.trim();
+let s=document.getElementById('story').value.trim();
+if(!m||!s){alert('Movie name మరియు story ఇవ్వండి');return;}
+document.getElementById('scriptOut').textContent=
+`మూవీ రివ్యూ స్క్రిప్ట్
+
+ఒక ఆసక్తికరమైన కథతో మొదలయ్యే ఈ సినిమా ప్రేక్షకుల్లో ఉత్కంఠను కలిగిస్తుంది.
+
+${s}
+
+ఈ సినిమా పేరు ${m}.
+OTT Platform వివరాలను విడుదలైన అధికారిక సమాచారంతో నిర్ధారించండి.
+
+మీకు ఈ రివ్యూ నచ్చితే KBR ఛానల్‌ను Subscribe చేయండి.`;
+document.getElementById('scriptOut').hidden=false;
+}
+
+function makeSEO(){
+let m=document.getElementById('seoMovie').value.trim();
+if(!m){alert('Movie name ఇవ్వండి');return;}
+document.getElementById('seoOut').textContent=
+`TITLE:
+${m} Telugu Movie Review | Story Explained | KBR Movie Review
+
+DESCRIPTION:
+${m} సినిమా గురించి పూర్తి తెలుగు రివ్యూ. కథ, సస్పెన్స్, సినిమా ఎలా ఉందో తెలుసుకోండి.
+
+#${m.replace(/[^a-zA-Z0-9]/g,'')} #MovieReview #TeluguReview #KBRMovieReview
+
+TAGS:
+${m}, ${m} review, Telugu movie review, movie review, KBR movie review`;
+document.getElementById('seoOut').hidden=false;
+}
+
+function makeThumb(){
+let m=document.getElementById('thumbMovie').value.trim();
+if(!m){alert('Movie name ఇవ్వండి');return;}
+document.getElementById('thumbOut').textContent=
+`Create an ultra-realistic cinematic 1280x720 YouTube horror suspense thriller thumbnail inspired by ${m}. Premium OTT movie poster quality, dramatic lighting, terrifying atmosphere, mysterious forest or haunted location, realistic golden full moon, cinematic fog and sparks. Sharp clear faces, natural details, no distortion, no duplicate people, no text, no logos.`;
+document.getElementById('thumbOut').hidden=false;
+}
+
+function copyOut(id){
+let t=document.getElementById(id).textContent;
+if(!t){alert('ముందుగా Generate చేయండి');return;}
+if(navigator.clipboard){
+navigator.clipboard.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Text select చేసి copy చేయండి'));
+}else{alert('Text select చేసి copy చేయండి');}
+}
+
+let recorder, chunks=[];
+async function recordVoice(){
+try{
+let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+chunks=[];
+recorder=new MediaRecorder(stream);
+recorder.ondataavailable=e=>chunks.push(e.data);
+recorder.onstop=()=>{
+let blob=new Blob(chunks,{type:'audio/webm'});
+let url=URL.createObjectURL(blob);
+let player=document.getElementById('player');
+player.src=url;player.hidden=false;
+stream.getTracks().forEach(t=>t.stop());
+};
+recorder.start();
+document.getElementById('recordBtn').disabled=true;
+document.getElementById('stopBtn').disabled=false;
+document.getElementById('voiceStatus').textContent='Recording...';
+}catch(e){alert('Microphone permission ఇవ్వండి లేదా మీ browserలో recording support ఉందో చూడండి.');}
+}
+function stopVoice(){
+if(recorder && recorder.state!=='inactive')recorder.stop();
+document.getElementById('recordBtn').disabled=false;
+document.getElementById('stopBtn').disabled=true;
+document.getElementById('voiceStatus').textContent='Recording పూర్తయింది. Play చేసి వినండి.';
+}
+</script>
+</body>
+</html>
